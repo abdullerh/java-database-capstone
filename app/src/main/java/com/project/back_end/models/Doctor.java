@@ -2,6 +2,7 @@ package com.project.back_end.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.ElementCollection;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -49,7 +50,8 @@ public class Doctor {
 
     // Available time slots, e.g. "09:00-10:00".
     // @ElementCollection stores these in a separate table linked to the doctor.
-    @ElementCollection
+    // EAGER so the times are always loaded when doctors are returned as JSON.
+    @ElementCollection(fetch = FetchType.EAGER)
     private List<String> availableTimes;
 
     public Doctor() {
