@@ -380,3 +380,30 @@
   accent-color: #015c5db8; 
 }
 
+
+/* Message shown when a list or filter returns nothing */
+.noRecord {
+  font-size: 16px;
+  font-style: italic;
+  color: grey;
+  grid-column: 1 / -1;
+}
+
+/* Small screens */
+@media (max-width: 768px) {
+  .filter-wrapper {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  #content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
