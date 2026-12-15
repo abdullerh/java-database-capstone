@@ -82,6 +82,19 @@ function filterDoctorsOnChange() {
     });
 }
 
+// Utility: render a given list of doctors into the content area
+export function renderDoctorCards(doctors) {
+  const contentDiv = document.getElementById("content");
+  contentDiv.innerHTML = "";
+  if (!doctors || doctors.length === 0) {
+    contentDiv.innerHTML = "<p>No doctors found.</p>";
+    return;
+  }
+  doctors.forEach(doctor => {
+    contentDiv.appendChild(createDoctorCard(doctor));
+  });
+}
+
 window.signupPatient = async function () {
   try {
     const name = document.getElementById("name").value;
@@ -120,8 +133,8 @@ window.loginPatient = async function () {
     if (response.ok) {
       const result = await response.json();
       console.log(result);
+      localStorage.setItem('token', result.token);
       selectRole('loggedPatient');
-      localStorage.setItem('token', result.token)
       window.location.href = '/pages/loggedPatientDashboard.html';
     } else {
       alert('❌ Invalid credentials!');
