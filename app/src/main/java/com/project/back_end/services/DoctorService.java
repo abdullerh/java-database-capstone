@@ -178,7 +178,8 @@ public class DoctorService {
 
     // ----- Helpers -----
 
-    // Keep doctors who have at least one slot in the morning (AM) or afternoon/evening (PM)
+    // Keep doctors available at the requested time. Accepts either "AM"/"PM"
+    // (any morning / afternoon slot) or an exact slot such as "09:00-10:00".
     private List<Doctor> filterDoctorByTime(List<Doctor> doctors, String amOrPm) {
         if (amOrPm == null) {
             return doctors;
@@ -186,7 +187,12 @@ public class DoctorService {
         boolean wantAm = amOrPm.equalsIgnoreCase("AM");
         boolean wantPm = amOrPm.equalsIgnoreCase("PM");
         if (!wantAm && !wantPm) {
-            return doctors;
+            // Exact slot: compare start times so "09:00-10:00" matches "09:00 - 10:00"
+            String wantedStart = slotStart(amOrPm);
+            return doctors.stream()
+                    .filter(d -> d.getAvailableTimes() != null && d.getAvailableTimes().stream()
+                            .anyMatch(slot -> slotStart(slot).equals(wantedStart)))
+                    .collect(Collectors.toList());
         }
 
         return doctors.stream()
